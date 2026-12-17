@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEO Title Checker हिंदी में | AI ज्ञान हिंदी</title>
+<meta name="description" content="AI ज्ञान हिंदी का मुफ़्त SEO Title Checker: अपने Title और Meta Description की लंबाई जाँचें और Google में दिखने वाली झलक देखें।">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#5d6670;--ac:#0f766e;--ok:#188038;--bad:#c5221f;--wn:#b06000;--bd:#dadce0}
+@media(prefers-color-scheme:dark){:root{--bg:#14171a;--card:#1e2226;--tx:#eceff1;--mu:#9aa5ae;--ac:#14857b;--ok:#81c995;--bad:#f28b82;--wn:#fdd663;--bd:#3a4047}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif;padding:12px 12px 90px;max-width:760px;margin:auto}
+h1{font-size:1.3rem;margin:8px 0}.free{font-size:.7rem;background:var(--ok);color:#fff;padding:2px 8px;border-radius:9px;vertical-align:middle}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:10px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button,button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:8px;cursor:pointer}
+.tabs button.on,button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--ac)}
+input,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin:4px 0 10px}
+label{font-size:.9rem;color:var(--mu)}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.m{display:grid;grid-template-columns:1fr 1fr;gap:8px}.m div{border:1px solid var(--bd);border-radius:8px;padding:8px}.m b{display:block;font-size:1.3rem}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.wn{color:var(--wn)}
+.pv{border:1px solid var(--bd);border-radius:8px;padding:12px;background:#fff;color:#202124;font-family:Arial,sans-serif}
+.pv .u{font-size:12px;color:#4d5156}.pv .t{font-size:20px;color:#1a0dab;line-height:1.3}.pv .d{font-size:14px;color:#4d5156}.pv.mob{max-width:360px}
+.lock{border:1px dashed var(--ac)}.hid{display:none}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{border-bottom:1px solid var(--bd);padding:6px;text-align:left;vertical-align:top}.tw{overflow-x:auto}
+small{color:var(--mu)}
+</style></head><body>
+<h1>SEO Title Checker <span class="free" id="badge">FREE</span></h1>
+<small>AI ज्ञान हिंदी का टूल</small>
+<div class="tabs" role="tablist"><button class="on" data-t="one">एक पेज जाँचें</button><button data-t="bulk">बल्क चेक</button><button data-t="guide">गाइड</button></div>
+
+<section id="one" class="card"><b>अपना Title और Description डालें</b><br>
+<label>URL (वैकल्पिक)</label><input id="url" placeholder="https://example.com/page">
+<label>मुख्य कीवर्ड (वैकल्पिक, Pro)</label><input id="kw" placeholder="जैसे: SEO tips">
+<label>SEO Title</label><input id="ti" placeholder="जैसे: Best SEO Tips 2026 | MySite">
+<label>Meta Description</label><textarea id="de" rows="3" placeholder="पेज का छोटा सारांश लिखें"></textarea>
+<div class="row"><button id="clr">साफ़ करें</button><button class="pri" id="cp">परिणाम कॉपी करें</button></div>
+<h3>स्कोर और माप: <span id="sc">0</span>/100</h3>
+<div class="m"><div>Title अक्षर (30–60)<b id="tc">0</b></div><div>Title पिक्सेल (max 580)<b id="tp">0</b></div><div>Description अक्षर (70–160)<b id="dc">0</b></div><div>Description पिक्सेल (max 920)<b id="dp">0</b></div></div>
+<ul id="tips"></ul>
+<small>हिंदी में मात्राएँ भी अक्षर गिनी जाती हैं, इसलिए पिक्सेल वाली माप पर ज़्यादा ध्यान दें।</small>
+<p id="kwr"></p>
+<h3>Google में ऐसा दिखेगा</h3><div class="row" style="flex:none"><button id="bm" class="on pri">मोबाइल</button><button id="bd">डेस्कटॉप</button></div>
+<div class="pv mob" id="pv" style="margin-top:8px"><div class="u" id="pu">example.com</div><div class="t" id="pt">आपका Title यहाँ दिखेगा</div><div class="d" id="pd">आपका Description यहाँ दिखेगा।</div></div></section>
+
+<section id="bulk" class="card hid"><b>बल्क चेक</b><br><small>हर लाइन में: Title | Description (Description वैकल्पिक). Free में 3 लाइन तक।</small>
+<textarea id="bt" rows="7" placeholder="Best SEO Tips 2026 | MySite | पेज का सारांश"></textarea>
+<div class="row"><button class="pri" id="bgo">जाँचें</button><button id="bcsv">CSV एक्सपोर्ट (Pro)</button><button id="btxt">TXT एक्सपोर्ट (Pro)</button></div>
+<div class="tw"><table id="bt2"></table></div></section>
+
+<section id="guide" class="card hid"><b>गाइड</b><ul>
+<li>Title 30–60 अक्षर और 580 पिक्सेल के भीतर रखें, वरना Google उसे काट देता है।</li>
+<li>Description 70–160 अक्षर और 920 पिक्सेल के भीतर रखें।</li>
+<li>मुख्य कीवर्ड Title की शुरुआत में रखें और Description में भी एक बार आने दें।</li>
+<li>हर पेज का Title अलग रखें। एक जैसे Title से Google उलझ जाता है।</li>
+<li>Title में खोजने वाले के सवाल का जवाब झलकना चाहिए, सिर्फ़ कीवर्ड भरना काफ़ी नहीं।</li></ul></section>
+
+<div class="card lock" id="lockbox"><b>Pro खोलें (₹299, एक बार)</b><br><small>बल्क चेक (3 से ज़्यादा लाइन), CSV/TXT एक्सपोर्ट और कीवर्ड चेक के लिए।<br>जैसे: कई Title एक साथ जाँचें और रिपोर्ट डाउनलोड करें।</small>
+<div class="row" style="margin-top:8px"><input id="code" placeholder="लाइसेंस कोड" autocomplete="off" style="margin:0"><button class="pri" id="unlock">खोलें</button></div>
+<small id="msg"></small><p style="margin:8px 0 0"><a id="fb" href="https://www.facebook.com/share/1FtveyefsF/" target="_blank" rel="noopener">Facebook पेज पर संदेश भेजकर खरीदें</a><br><small>पेज खुलने पर "Message" दबाएँ।</small></p></div>
+<p style="text-align:center"><small>© AI ज्ञान हिंदी</small></p>
+
+<script>
+const H=["28bb62c5d05ec23fae426a9faf43fcffd48610f20cfa7db2c62c71d6ef4c5052", "1c601443fb07d539e3060a5c5fb2201114777f06d55c2e914bfdd384384f56d6", "d6b4d7240574cfee9b0ad52c806eadc596eceed21079279f752c87cf4555d073", "84f9a2acb294230303f6e39ef98c8bd4123553cb78ea2ddbb99f41d07cde35e7", "6a895c26b6c10b445d62878d326a88af906c9a1688c54e30757e839db24acd93", "1df4bd826bd3f9ed4ba1f5daf4927f741feaecec9b9e671892c037bd2ea70e2d", "51463be262578ee7e2c5469a056f5c7c74db896e2e4e8dbd37ac6c0ec738e967", "7e8bcfca7d2a5cf93aa1b2d25f374f46efa03e5c50c1e6aa5fd1517c20fd8d8b", "866c75047c2530d20a1ff9c7bbe8790b098e3254b4e144e99df535ebc890a789", "a7a077b0dc803f530c267a7cc9d5fb27da561f4dcb9f155381eca12015001eab", "00b487c39484bbcddfcb1cc388f18b98ba884ffc3014926acc1a9e30180cae6f", "53639f10973b478f34cc65b99271d82d94404f964f724bc421c33dbb58933fee", "19b0bc7a23b57f41f5a97ed9f0d90a0a4d269a0a2bf795e318c39d0f321f32a6", "ce2fcb2ea1bfe2dfaaec548e4ae256f18c0ea1135341de57c0359d85f9046c6c", "b24627f66b4dd8328afaadab99c3dbdf2fc8e94e3ca397c3d52bda2838b768b4", "7eb74b06510fe36578b9f1f4a420be04b04121b7fdacc484acb706f16b7bc2e8", "d03c093c98a8b8324ad2536da5352768f6249f684365fc3fb967761ebee33cbb", "0fa7dc3b38f524383424c6abea50658d543b604e69e07ac4799bb06f722a0de7", "8cab470eb57b7083ec047c9f0311756d244c968e5b7029a5aaa117755b2f4d63", "a73f07315f17d1a24bddd16ddc50b7fe31c891c6ad075db1a759eef3937c2902", "00e195bbdb0b43fb051a2425e5ca0d8fbde9e3322a00a58da73fbc5cc55aaaf7", "11b502205ff2fe1cd6a7ec8ebb3ec9260027f8534c5f88b66e25793d2c346614", "253823b08cf97fa28590f850ef4ab8612653f7b85c9358fe19dc9946e0d94ce5", "da515fa67608b8731214ba4e2b6266107eb6cf77e493fde7f2de60bc8ebef274", "0f760824f7bea5b56ea5695ae294cd4cd9fd888969e0de87bf542695eab62b56", "ed041335379c020c9b7dbef7d5b4366b012077d8f2e5b14872d635ecba777214", "5ac396cd0946003fe877b1436bde3c3d641903227204e21976391c25fe3dddf8", "74dbdff6b91084c0918797e0ae50acf820772408995a7028d5d8af0f2dabf86f", "22d7990ea7b9593a2e449ba200a5decde9a1ea79da229eae72b202a2f89915cf", "cc06007f16cf2919e2df771b5002a6badc6d0bec89848e3f42495544b1748272"];
+const $=i=>document.getElementById(i);let pro=false,mob=true;
+const cv=document.createElement("canvas").getContext("2d");
+function px(s,f){cv.font=f;return Math.round(cv.measureText(s).width)}
+const tpx=s=>px(s,"20px Arial"),dpx=s=>px(s,"14px Arial");
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function setPro(){pro=true;$("lockbox").classList.add("hid");$("badge").textContent="PRO";$("kw").disabled=false;run()}
+async function tryCode(c,quiet){try{const h=await sha(c.trim().toUpperCase());if(H.includes(h)){try{localStorage.setItem("seo_pro",h)}catch(e){}setPro();return true}}catch(e){}if(!quiet)$("msg").textContent=!(window.crypto&&crypto.subtle)?"इस तरह खुली फ़ाइल में कोड जाँच नहीं हो सकती। लाइव (https) लिंक पर जाँचें।":"कोड सही नहीं है। Facebook पेज पर संदेश भेजकर कोड माँगें।";return false}
+$("unlock").onclick=()=>tryCode($("code").value);
+try{const s=localStorage.getItem("seo_pro");if(s&&H.includes(s))setPro()}catch(e){}
+$("kw").disabled=true;
+function chk(t,d){const tc=t.length,dc=d.length,a=tpx(t),b=dpx(d);let s=0;const tl=tc>=30&&tc<=60,tp=a<=580&&tc>0,dl=dc>=70&&dc<=160,dp=b<=920&&dc>0;s+=tl*25+tp*25+dl*25+dp*25;return{tc,dc,a,b,tl,tp,dl,dp,s}}
+function cl(el,ok){el.className=ok?"ok":"bad"}
+function run(){const t=$("ti").value,d=$("de").value,r=chk(t,d);
+$("tc").textContent=r.tc;$("tp").textContent=r.a;$("dc").textContent=r.dc;$("dp").textContent=r.b;$("sc").textContent=r.s;
+cl($("tc"),r.tl);cl($("tp"),r.tp);cl($("dc"),r.dl);cl($("dp"),r.dp);
+if(d&&r.dc<70){$("dc").className=$("dp").className="wn"}
+const tips=[];
+if(t){if(!r.tp||r.tc>60)tips.push("Title लंबा है: मुख्य बात शुरू में रखें और फ़ालतू शब्द हटाएँ।");else if(r.tc<30)tips.push("Title छोटा है: पाठक को क्या मिलेगा, यह भी लिखें।")}
+if(d){if(r.dc<70)tips.push("Description छोटा है: 1-2 वाक्यों में बताएँ कि पेज पर क्या मिलेगा।");else if(r.dc>160||!r.dp)tips.push("Description लंबा है: ज़रूरी बात पहले वाक्य में रखें।")}
+if(t&&d&&!tips.length)tips.push("लंबाई ठीक है।");
+$("tips").innerHTML=tips.map(x=>"<li>"+x+"</li>").join("");
+const k=$("kw").value.trim().toLowerCase();
+if(pro&&k){const a=t.toLowerCase(),b=d.toLowerCase(),i=a.indexOf(k);$("kwr").innerHTML="कीवर्ड: Title में "+(i>=0?'<span class=ok>है</span>'+(i<=15?" (शुरुआत में)":' <span class=wn>(शुरुआत के पास रखें)</span>'):'<span class=bad>नहीं है</span>')+", Description में "+(b.includes(k)?'<span class=ok>है</span>':'<span class=bad>नहीं है</span>')}else $("kwr").textContent=pro?"":"कीवर्ड चेक Pro में मिलता है।";
+let host="example.com";try{if($("url").value)host=new URL($("url").value).host||host}catch(e){}
+$("pu").textContent=host;const L=mob?120:160;
+$("pt").textContent=t?(t.length>60?t.slice(0,60)+"…":t):"आपका Title यहाँ दिखेगा";
+$("pd").textContent=d?(d.length>L?d.slice(0,L)+"…":d):"आपका Description यहाँ दिखेगा।"}
+["ti","de","kw","url"].forEach(i=>$(i).oninput=run);
+$("clr").onclick=()=>{["ti","de","kw","url"].forEach(i=>$(i).value="");run()};
+$("cp").onclick=async()=>{const t=$("ti").value,d=$("de").value,r=chk(t,d);const x=`Title: ${t}\nTitle अक्षर: ${r.tc}, पिक्सेल: ${r.a}\nDescription: ${d}\nDescription अक्षर: ${r.dc}, पिक्सेल: ${r.b}\nस्कोर: ${r.s}/100`;try{await navigator.clipboard.writeText(x);$("cp").textContent="कॉपी हो गया"}catch(e){prompt("कॉपी करें:",x)}setTimeout(()=>$("cp").textContent="परिणाम कॉपी करें",1500)};
+$("bm").onclick=()=>{mob=true;$("pv").classList.add("mob");$("bm").classList.add("pri");$("bd").classList.remove("pri");run()};
+$("bd").onclick=()=>{mob=false;$("pv").classList.remove("mob");$("bd").classList.add("pri");$("bm").classList.remove("pri");run()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on","pri"));b.classList.add("on","pri");["one","bulk","guide"].forEach(i=>$(i).classList.toggle("hid",i!==b.dataset.t))});
+let rows=[];
+$("bgo").onclick=()=>{let ls=$("bt").value.split("\n").map(x=>x.trim()).filter(Boolean),note="";
+if(!pro&&ls.length>3){ls=ls.slice(0,3);note="Free में सिर्फ़ पहली 3 लाइन जाँची गईं। ज़्यादा के लिए Pro खोलें।"}
+rows=ls.map(l=>{const p=l.split("|").map(x=>x.trim());let t=p[0],d=p.slice(1).join(" | ");const r=chk(t,d);return[t,r.tc,r.a,d,r.dc,r.b,r.s]});
+const e=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+$("bt2").innerHTML="<tr><th>Title</th><th>अक्षर</th><th>px</th><th>Desc अक्षर</th><th>px</th><th>स्कोर</th></tr>"+rows.map(r=>`<tr><td>${e(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join("")+(note?`<tr><td colspan=6 class=wn>${note}</td></tr>`:"")};
+function dl(name,txt,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+txt],{type}));a.download=name;a.click()}
+function need(){if(!pro){alert("एक्सपोर्ट Pro में मिलता है। लाइसेंस कोड डालकर खोलें।");return true}if(!rows.length){alert("पहले जाँचें दबाएँ।");return true}}
+$("bcsv").onclick=()=>{if(need())return;dl("seo-check.csv",'Title,Title अक्षर,Title px,Description,Desc अक्षर,Desc px,स्कोर\n'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")};
+$("btxt").onclick=()=>{if(need())return;dl("seo-check.txt",rows.map(r=>`Title: ${r[0]} (${r[1]} अक्षर, ${r[2]}px)\nDescription: ${r[3]} (${r[4]} अक्षर, ${r[5]}px)\nस्कोर: ${r[6]}/100`).join("\n\n"),"text/plain")};
+run();
+</script></body></html>
